@@ -1,0 +1,28 @@
+name: Fetch Nanjing Land Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *'
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: pip install requests
+      - name: Run fetch_all.py
+        run: python fetch_all.py
+      - name: Upload CSV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanjing-land-csv
+          path: |
+            residential_main.csv
+            all_kept.csv
+            list_raw.csv
